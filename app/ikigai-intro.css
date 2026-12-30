@@ -1,0 +1,284 @@
+html[data-ikigai="play"],
+html[data-ikigai="reduced"],
+html[data-ikigai="ready"] {
+  background: #1a1226;
+}
+
+html[data-ikigai="play"] body,
+html[data-ikigai="reduced"] body,
+html[data-ikigai="ready"] body {
+  overflow: hidden;
+  background: #1a1226;
+}
+
+html[data-intro-lock="1"] {
+  overflow: hidden;
+}
+
+html[data-ikigai="play"]::before,
+html[data-ikigai="reduced"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 219;
+  background:
+    radial-gradient(circle at 78% 16%, rgba(233, 221, 245, 0.16), transparent 22%),
+    radial-gradient(circle at 18% 82%, rgba(242, 201, 216, 0.1), transparent 28%),
+    #1a1226;
+  pointer-events: none;
+}
+
+.ikigai-intro {
+  --portal-hole: 0vmax;
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  overflow: hidden;
+  color: #f6eefc;
+  background: transparent;
+}
+
+.ikigai-intro.is-reduced {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(122, 78, 174, 0.18), transparent 34%),
+    linear-gradient(180deg, #1a1226 0%, #241833 48%, #1c1428 100%);
+}
+
+.ikigai-intro__iris {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: var(--portal-hole);
+  height: var(--portal-hole);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 200vmax #1a1226,
+    0 0 48px 10px rgba(201, 182, 232, 0.18);
+  pointer-events: none;
+}
+
+.ikigai-intro__sky {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(122, 78, 174, 0.18), transparent 34%),
+    radial-gradient(circle at 80% 14%, rgba(233, 221, 245, 0.14), transparent 20%),
+    linear-gradient(180deg, #1a1226 0%, #241833 48%, #1c1428 100%);
+}
+
+.ikigai-intro__sky,
+.ikigai-intro__canvas,
+.ikigai-intro__portal {
+  position: absolute;
+  inset: 0;
+}
+
+.ikigai-intro__sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(242, 201, 216, 0.55) 0 1px, transparent 1.7px);
+  background-size: 170px 170px, 250px 250px;
+  background-position: 18px 26px, 90px 120px;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.ikigai-intro__canvas,
+.ikigai-intro__portal {
+  pointer-events: none;
+}
+
+.ikigai-intro__portal canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.ikigai-intro__moon {
+  position: absolute;
+  top: 9%;
+  right: 11%;
+  width: min(18vw, 148px);
+  height: min(18vw, 148px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fffaf3, #e9ddf5 52%, #c9b6e8 100%);
+  box-shadow:
+    0 0 48px rgba(201, 182, 232, 0.38),
+    0 0 120px rgba(242, 201, 216, 0.16);
+  opacity: 0;
+}
+
+.ikigai-intro__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.25rem 4.5rem;
+  text-align: center;
+}
+
+.ikigai-intro__kicker {
+  margin: 0 0 1.1rem;
+  color: rgba(233, 221, 245, 0.72);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.ikigai-intro__jp {
+  display: flex;
+  gap: 0.28em;
+  margin: 0;
+  color: #f8f1ff;
+  font-family: var(--font-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 28px rgba(201, 182, 232, 0.45);
+}
+
+.ikigai-intro__title {
+  margin: 0.85rem 0 0;
+  color: #fff8fc;
+  font-family: var(--font-playfair), "Times New Roman", serif;
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+}
+
+.ikigai-intro__reason {
+  margin: 0.55rem 0 0;
+  color: #f2c9d8;
+  font-family: var(--font-script), "Snell Roundhand", cursive;
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+}
+
+.ikigai-intro__quote {
+  display: grid;
+  gap: 0.28rem;
+  margin-top: 1.55rem;
+}
+
+.ikigai-intro__quote span {
+  display: block;
+  color: #f6eefc;
+  font-family: var(--font-playfair), "Times New Roman", serif;
+  font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 18px rgba(255, 244, 252, 0.28);
+}
+
+.ikigai-intro__quote span:last-child {
+  margin-top: 0.15rem;
+  color: #e9ddf5;
+  font-family: var(--font-script), "Snell Roundhand", cursive;
+  font-size: clamp(1.45rem, 3.4vw, 2.15rem);
+  font-style: normal;
+}
+
+.ikigai-intro__name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  margin: 0;
+  color: #fff8fc;
+  font-family: var(--font-playfair), "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-shadow: 0 0 24px rgba(201, 182, 232, 0.55);
+  pointer-events: none;
+}
+
+.ikigai-intro__reduced-copy {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-playfair), serif;
+  letter-spacing: 0.28em;
+}
+
+.ikigai-intro__reduced-copy span {
+  font-family: var(--font-jp), serif;
+  letter-spacing: 0.2em;
+}
+
+.ikigai-intro.is-reduced .ikigai-intro__copy,
+.ikigai-intro.is-reduced .ikigai-intro__moon {
+  display: none;
+}
+
+.ikigai-intro__skip {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 4;
+  min-height: 42px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 248, 252, 0.08);
+  color: rgba(246, 238, 252, 0.86);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(14px);
+}
+
+.ikigai-intro__skip:hover,
+.ikigai-intro__skip:focus-visible {
+  background: rgba(255, 248, 252, 0.16);
+  color: #fff;
+}
+
+.replay-intro {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 720px) {
+  .ikigai-intro__moon {
+    top: 7%;
+    right: 8%;
+    width: 92px;
+    height: 92px;
+  }
+
+  .ikigai-intro__title {
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+
+  .ikigai-intro__name {
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+
+  .ikigai-intro__skip {
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ikigai-intro__sky {
+    opacity: 0.18;
+  }
+}
