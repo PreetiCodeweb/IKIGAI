@@ -6,7 +6,7 @@
 
 A cinematic portfolio for **Preeti Sasmal** — AI engineer, ML enthusiast, and research explorer.
 
-[![Live site](https://img.shields.io/badge/Live_site-coming_soon-7a4eae?style=for-the-badge)](https://github.com/PreetiCodeweb/IKIGAI)
+[![Live site](https://img.shields.io/badge/Live_site-ikigai--seven--self.vercel.app-7a4eae?style=for-the-badge)](https://ikigai-seven-self.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-PreetiCodeweb%2FIKIGAI-1c1528?style=for-the-badge&logo=github)](https://github.com/PreetiCodeweb/IKIGAI)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![License](https://img.shields.io/badge/Made_with-care-d7b6ff?style=for-the-badge)](https://github.com/PreetiCodeweb/IKIGAI)
@@ -144,10 +144,12 @@ npm run start
 
 ## Deploy
 
+The live site is [https://ikigai-seven-self.vercel.app](https://ikigai-seven-self.vercel.app).
+
 The site is built for Vercel.
 
 1. Import [PreetiCodeweb/IKIGAI](https://github.com/PreetiCodeweb/IKIGAI).
-2. Set `NEXT_PUBLIC_SITE_URL` to the Vercel URL.
+2. Set `NEXT_PUBLIC_SITE_URL` to `https://ikigai-seven-self.vercel.app`.
 3. Deploy. Future pushes to `main` ship automatically.
 
 ---
