@@ -8,6 +8,7 @@ import { Footer } from "@/components/navigation/Footer";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { CinematicBackdrop } from "@/components/cinematic/CinematicBackdrop";
 import { IkigaiIntro } from "@/components/intro/IkigaiIntro";
+import { AmbientAudioProvider } from "@/components/audio/AmbientAudio";
 
 export function ClientWorld({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,16 +21,18 @@ export function ClientWorld({ children }: { children: React.ReactNode }) {
 
   return (
     <WorldProvider>
-      <SmoothScroll />
-      <CinematicBackdrop />
-      <IkigaiIntro />
-      <SiteNav />
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <PageTransition>
-          <div className="flex-1">{children}</div>
-        </PageTransition>
-        {hideFooter ? null : <Footer />}
-      </div>
+      <AmbientAudioProvider>
+        <SmoothScroll />
+        <CinematicBackdrop />
+        <IkigaiIntro />
+        <SiteNav />
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <PageTransition>
+            <div className="flex-1">{children}</div>
+          </PageTransition>
+          {hideFooter ? null : <Footer />}
+        </div>
+      </AmbientAudioProvider>
     </WorldProvider>
   );
 }

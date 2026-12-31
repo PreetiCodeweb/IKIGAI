@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useAmbientAudio } from "@/components/audio/AmbientAudio";
 import { IkigaiAtmosphere } from "@/components/intro/IkigaiAtmosphere";
 import { IkigaiPortal } from "@/components/intro/IkigaiPortal";
 import {
@@ -38,6 +39,7 @@ function getIntroIntent(pathname: string): IntroMode {
 
 export function IkigaiIntro() {
   const pathname = usePathname();
+  const { chooseSound, setScene, setIntroWaiting } = useAmbientAudio();
   const rootRef = useRef<HTMLDivElement>(null);
   const gatherRef = useRef(0);
   const orbitRef = useRef(0);
@@ -45,26 +47,44 @@ export function IkigaiIntro() {
   const travelRef = useRef(0);
   const finishingRef = useRef(false);
   const [dismissed, setDismissed] = useState(false);
+  const [started, setStarted] = useState(false);
   const intent = useSyncExternalStore(
     subscribeIntro,
     () => getIntroIntent(pathname),
     () => "hidden" as const,
   );
   const mode: IntroMode = dismissed ? "hidden" : intent;
+  const waiting = mode !== "hidden" && !started;
 
-  const finish = useCallback((immediate = false) => {
-    if (finishingRef.current && !immediate) return;
-    finishingRef.current = true;
-    markIkigaiIntroSeen();
-    clearReplayQuery();
-    setIkigaiDocumentState("done");
-    unlockIntroScroll();
-    gatherRef.current = 0;
-    orbitRef.current = 0;
-    portalRef.current = 0;
-    travelRef.current = 0;
-    setDismissed(true);
-  }, []);
+  const finish = useCallback(
+    (immediate = false) => {
+      if (finishingRef.current && !immediate) return;
+      finishingRef.current = true;
+      markIkigaiIntroSeen();
+      clearReplayQuery();
+      setIkigaiDocumentState("done");
+      unlockIntroScroll();
+      gatherRef.current = 0;
+      orbitRef.current = 0;
+      portalRef.current = 0;
+      travelRef.current = 0;
+      setIntroWaiting(false);
+      setScene("site");
+      setStarted(false);
+      setDismissed(true);
+    },
+    [setIntroWaiting, setScene],
+  );
+
+  const begin = useCallback(
+    (withSound: boolean) => {
+      chooseSound(withSound);
+      setIntroWaiting(false);
+      setScene("intro");
+      setStarted(true);
+    },
+    [chooseSound, setIntroWaiting, setScene],
+  );
 
   useLayoutEffect(() => {
     if (mode === "hidden") {
@@ -72,6 +92,8 @@ export function IkigaiIntro() {
         setIkigaiDocumentState("done");
         unlockIntroScroll();
       }
+      setIntroWaiting(false);
+      setScene("site");
       return;
     }
     finishingRef.current = false;
@@ -82,11 +104,14 @@ export function IkigaiIntro() {
     lockIntroScroll();
     window.scrollTo(0, 0);
     setIkigaiDocumentState("ready");
-  }, [mode, pathname]);
+    setScene("intro");
+    setIntroWaiting(true);
+  }, [mode, pathname, setIntroWaiting, setScene]);
 
   useEffect(() => {
     const onReplay = () => {
       finishingRef.current = false;
+      setStarted(false);
       setDismissed(false);
     };
     window.addEventListener(IKIGAI_REPLAY_EVENT, onReplay);
@@ -110,7 +135,7 @@ export function IkigaiIntro() {
 
   useGSAP(
     () => {
-      if (mode === "hidden" || !rootRef.current) return;
+      if (mode === "hidden" || !started || !rootRef.current) return;
 
       if (mode === "reduced") {
         const tl = gsap.timeline({
@@ -208,7 +233,7 @@ export function IkigaiIntro() {
         tl.kill();
       };
     },
-    { scope: rootRef, dependencies: [mode, finish] },
+    { scope: rootRef, dependencies: [mode, finish, started] },
   );
 
   if (mode === "hidden") return null;
@@ -216,7 +241,7 @@ export function IkigaiIntro() {
   return (
     <div
       ref={rootRef}
-      className={`ikigai-intro${mode === "reduced" ? " is-reduced" : ""}`}
+      className={`ikigai-intro${mode === "reduced" ? " is-reduced" : ""}${waiting ? " is-waiting" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label="IKIGAI — The Beginning of a Universe"
@@ -253,6 +278,20 @@ export function IkigaiIntro() {
           <span lang="ja">生きがい</span>
           IKIGAI
         </p>
+      ) : null}
+
+      {waiting ? (
+        <div className="ikigai-intro__sound">
+          <p className="ikigai-intro__sound-copy">A quiet Japanese soundtrack can accompany this visit.</p>
+          <div className="ikigai-intro__sound-actions">
+            <button type="button" className="ikigai-intro__enter" onClick={() => begin(true)}>
+              Enter with sound
+            </button>
+            <button type="button" className="ikigai-intro__silent" onClick={() => begin(false)}>
+              Continue silent
+            </button>
+          </div>
+        </div>
       ) : null}
 
       <button type="button" className="ikigai-intro__skip" onClick={() => finish(true)}>

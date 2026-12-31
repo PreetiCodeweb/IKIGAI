@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { useAmbientAudio } from "@/components/audio/AmbientAudio";
 import { navItems } from "@/lib/constants/site";
 import { person } from "@/lib/data/person";
 import { cn } from "@/lib/utils/cn";
@@ -51,6 +52,7 @@ export function SiteNav() {
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const open = menuPath === pathname;
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => "light" as const);
+  const { enabled, toggleSound } = useAmbientAudio();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -98,6 +100,15 @@ export function SiteNav() {
             Let&apos;s Talk
             <span aria-hidden="true">→</span>
           </Link>
+          <button
+            type="button"
+            className="site-nav__sound"
+            onClick={toggleSound}
+            aria-pressed={enabled}
+            aria-label={enabled ? "Mute background music" : "Play background music"}
+          >
+            {enabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          </button>
           <button
             type="button"
             className="site-nav__theme"

@@ -180,6 +180,7 @@ html[data-theme="dusk"] .site-nav.is-scrolled {
 }
 
 .site-nav__theme,
+.site-nav__sound,
 .site-nav__menu {
   display: inline-flex;
   min-height: 42px;
@@ -638,6 +639,7 @@ html[data-theme="dusk"] .hero-replay {
 html[data-theme="dusk"] .panel,
 html[data-theme="dusk"] .site-nav__talk,
 html[data-theme="dusk"] .site-nav__theme,
+html[data-theme="dusk"] .site-nav__sound,
 html[data-theme="dusk"] .site-nav__menu,
 html[data-theme="dusk"] .site-nav__drawer,
 html[data-theme="dusk"] .hero-cta--ghost,
@@ -731,6 +733,7 @@ body,
 .site-nav__link,
 .site-nav__talk,
 .site-nav__theme,
+.site-nav__sound,
 .site-nav__menu,
 .site-nav__drawer,
 .site-nav__drawer-link,
@@ -869,7 +872,8 @@ textarea,
   }
 
   .site-nav__menu,
-  .site-nav__theme {
+  .site-nav__theme,
+  .site-nav__sound {
     display: inline-flex;
   }
 

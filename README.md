@@ -61,6 +61,7 @@ Computer Science undergraduate at Haldia Institute of Technology.
 - [Deploy](#deploy)
 - [Project map](#project-map)
 - [License](#license)
+- [Music](#music)
 - [Connect](#connect)
 
 ---
@@ -211,6 +212,7 @@ app/                 routes, cinematic CSS, contact API
 components/          intro, nav, pages, motion, Three.js world
 lib/data/            biography, projects, research, journey
 public/assets/       light and dusk scene art
+public/audio/        intro and site background music
 public/images/       portraits, project art, and case-study screenshots
 public/resume/       downloadable resume
 docs/screenshots/    README gallery
@@ -228,6 +230,21 @@ Facts live in `lib/data`. Presentation components read from there.
 This project is released under the [MIT License](LICENSE).
 
 Copyright © 2026 Preeti Sasmal.
+
+The MIT License covers the site code. Background music is separate and stays under the Pixabay Content License.
+
+---
+
+<a id="music"></a>
+
+## ✦ Music
+
+The intro and the rest of the site use two quiet Japanese instrumentals, both free under the [Pixabay Content License](https://pixabay.com/service/license-summary/):
+
+- Intro: [In the place far away](https://pixabay.com/music/ambient-in-the-place-far-away-japanese-koto-inspirational-calm-music-151182/) by HarumachiMusic
+- Site: [the Garden of Ajisai](https://pixabay.com/music/world-the-garden-of-ajisai-152010/) by HarumachiMusic
+
+These files are part of the website experience. They are not offered as standalone downloads.
 
 ---
 
