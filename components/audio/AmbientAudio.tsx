@@ -41,7 +41,7 @@ function fadeVolume(
   fades: WeakMap<HTMLAudioElement, number>,
 ) {
   const previous = fades.get(audio);
-  if (previous) window.cancelAnimationFrame(previous);
+  if (previous) window.clearInterval(previous);
 
   const from = audio.volume;
   if (durationMs <= 0 || Math.abs(from - to) < 0.01) {
@@ -51,17 +51,16 @@ function fadeVolume(
 
   const started = performance.now();
   return new Promise<void>((resolve) => {
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - started) / durationMs);
+    const timer = window.setInterval(() => {
+      const progress = Math.min(1, (performance.now() - started) / durationMs);
       audio.volume = from + (to - from) * progress;
-      if (progress < 1) {
-        fades.set(audio, window.requestAnimationFrame(tick));
-        return;
-      }
+      if (progress < 1) return;
+      window.clearInterval(timer);
       fades.delete(audio);
+      audio.volume = to;
       resolve();
-    };
-    fades.set(audio, window.requestAnimationFrame(tick));
+    }, 32);
+    fades.set(audio, timer);
   });
 }
 
