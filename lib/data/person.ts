@@ -4,7 +4,6 @@ export const person = {
   roleLine: "AI Engineer · ML Enthusiast · Research Explorer",
   locationNote: "Computer Science undergraduate, Haldia Institute of Technology",
   email: "sasmalpreeti@gmail.com",
-  phone: "+91 8777518526",
   github: "https://github.com/PreetiCodeweb",
   linkedin: "https://www.linkedin.com/in/preeti-s-6a8a92305/",
 } as const;

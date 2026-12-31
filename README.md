@@ -56,8 +56,6 @@ Computer Science undergraduate at Haldia Institute of Technology.
 
 - [The idea](#the-idea)
 - [Walk through the universe](#walk-through-the-universe)
-- [Featured work](#featured-work)
-- [What you can do here](#what-you-can-do-here)
 - [Built with](#built-with)
 - [Run it locally](#run-it-locally)
 - [Deploy](#deploy)
@@ -135,59 +133,6 @@ The work stays honest. Research is marked in progress. No invented metrics are c
     </td>
   </tr>
 </table>
-
----
-
-<a id="featured-work"></a>
-
-## ✦ Featured work
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <p align="center"><strong>LedgerMind</strong></p>
-      <p>A financial research desk for clients, portfolios, notes, and tickets, with role-aware views and confirmation-gated assistant writes.</p>
-      <p>
-        <a href="https://ikigai-seven-self.vercel.app/projects/ledgermind">Case study</a> ·
-        <a href="https://ledgermind-0f39.onrender.com">Live</a> ·
-        <a href="https://github.com/PreetiCodeweb/LedgerMind---A-CRUD-app">GitHub</a>
-      </p>
-    </td>
-    <td width="33%" valign="top">
-      <p align="center"><strong>Polyglot Scholar</strong></p>
-      <p>A multilingual research-paper agent that discovers papers, translates working copies, and keeps summaries tied to citations.</p>
-      <p>
-        <a href="https://ikigai-seven-self.vercel.app/projects/polyglot-scholar">Case study</a> ·
-        <a href="https://polyglot-scholar.onrender.com">Live</a> ·
-        <a href="https://github.com/PreetiCodeweb/Polyglot_Scholar">GitHub</a>
-      </p>
-    </td>
-    <td width="33%" valign="top">
-      <p align="center"><strong>Options Research Engine</strong></p>
-      <p>Research in progress on physics-informed models for implied-volatility residual dynamics. No completed metrics are claimed.</p>
-      <p>
-        <a href="https://ikigai-seven-self.vercel.app/projects/options-research-engine">Case study</a>
-      </p>
-    </td>
-  </tr>
-</table>
-
----
-
-<a id="what-you-can-do-here"></a>
-
-## ✦ What you can do here
-
-| | |
-| --- | --- |
-| **Enter the intro** | Open with the IKIGAI sequence, then land on a cinematic home with smooth Lenis scrolling. |
-| **Switch light and dusk** | The sun and moon control changes the scene, glass, and type together. |
-| **Read About** | Short story, interests, education, and the quieter things beyond code. |
-| **Open Projects** | LedgerMind, Polyglot Scholar, and the options research engine, each with a case study. |
-| **Visit Research** | Current interests and an honest in-progress note. |
-| **Follow Journey** | A floating path from early curiosity to the present chapter. |
-| **Write from Contact** | The form validates, then offers a direct email link if mail is not configured on the host. |
-| **Download the resume** | Available from the home contact section. |
 
 ---
 

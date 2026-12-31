@@ -8,7 +8,6 @@ export function JsonLd() {
     name: person.name,
     url: siteUrl,
     email: person.email,
-    telephone: person.phone,
     sameAs: [person.github, person.linkedin],
     jobTitle: "Computer Science undergraduate",
     alumniOf: "Haldia Institute of Technology",

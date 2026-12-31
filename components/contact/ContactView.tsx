@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Phone, Sparkles } from "lucide-react";
+import { Mail, Sparkles } from "lucide-react";
 import { ContactDecor } from "@/components/contact/ContactDecor";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { useWorld } from "@/components/three/WorldProvider";
@@ -29,12 +29,6 @@ const DETAILS = [
     value: person.email,
     href: `mailto:${person.email}`,
     icon: "mail" as const,
-  },
-  {
-    label: "Phone",
-    value: person.phone,
-    href: `tel:${person.phone.replace(/\s/g, "")}`,
-    icon: "phone" as const,
   },
   {
     label: "LinkedIn",
@@ -80,7 +74,6 @@ export function ContactView() {
                 <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
                   <span className="contact-details__icon">
                     {item.icon === "mail" ? <Mail size={16} /> : null}
-                    {item.icon === "phone" ? <Phone size={16} /> : null}
                     {item.icon === "linkedin" ? <LinkedinIcon /> : null}
                     {item.icon === "github" ? <GithubIcon /> : null}
                   </span>
@@ -117,9 +110,6 @@ export function ContactView() {
           </a>
           <a href={`mailto:${person.email}`} aria-label="Email">
             <Mail size={18} />
-          </a>
-          <a href={`tel:${person.phone.replace(/\s/g, "")}`} aria-label="Phone">
-            <Phone size={18} />
           </a>
         </div>
       </section>
