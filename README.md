@@ -296,11 +296,6 @@ Copyright © 2026 Preeti Sasmal.
 [![GitHub](https://img.shields.io/badge/GitHub-PreetiCodeweb-1c1528?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PreetiCodeweb)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-preeti--s-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/preeti-s-6a8a92305/)
 
-<br />
-
-Phone: +91 8777518526
-
-<br />
 
 *Dream big, code deeper, and keep exploring.*
 
